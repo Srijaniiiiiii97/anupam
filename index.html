@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Anupam 💕</title>
+
+<style>
+
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffd6e7,#ffeef5);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  margin:0;
+}
+
+.container{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  position:relative;
+  z-index:10;
+  max-width:90%;
+}
+
+button{
+  padding:12px 20px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:#ccc;
+}
+
+.heart{
+  position:absolute;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(100vh);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+/* Loading screen */
+#loading{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ffe6f0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:24px;
+  z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading">Hi baby, made a lil sm for you:) 💕</div>
+
+<div class="container">
+
+<h1>Pompom, will you be my Valentine? 🥺💕</h1>
+
+<button id="yes">YES 😍</button>
+<button id="no">No 🥺</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+setTimeout(()=>{
+ document.getElementById("loading").style.display="none";
+},1500);
+
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+let message = document.getElementById("message");
+
+let yesSize = 18;
+let noClickCount = 0;
+
+const reactions = [
+"are you sure… 🥺",
+"pls reconsider 👉👈",
+"pls handle with care im a fragile 😭",
+"don’t do this to me 💔",
+"i’ll literally cry 🥺",
+"okay now I’m begging 😭"
+];
+
+noBtn.onclick = function(){
+
+  if(noClickCount < reactions.length){
+     message.innerHTML = reactions[noClickCount];
+  }
+
+  noClickCount++;
+
+  yesSize += 10;
+  yesBtn.style.fontSize = yesSize+"px";
+  yesBtn.style.padding = (yesSize/2)+"px";
+
+  let x = Math.random()*window.innerWidth*0.6;
+  let y = Math.random()*window.innerHeight*0.6;
+
+  noBtn.style.position="absolute";
+  noBtn.style.left = x+"px";
+  noBtn.style.top = y+"px";
+}
+
+// floating hearts
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),5000);
+},300);
+
+yesBtn.onclick = function(){
+
+ document.querySelector(".container").innerHTML =
+ "<h1>YAYYYYAYAYAY 💖 OFC YOU SAID YES PEASANT 😌✨</h1>";
+
+ for(let i=0;i<100;i++){
+   let confetti = document.createElement("div");
+   confetti.className="heart";
+   confetti.innerHTML="🎉";
+   confetti.style.left=Math.random()*100+"vw";
+   confetti.style.fontSize="20px";
+   document.body.appendChild(confetti);
+
+   setTimeout(()=>confetti.remove(),4000);
+ }
+
+}
+
+</script>
+
+</body>
+</html>
